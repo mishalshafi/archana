@@ -25,14 +25,21 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .rv{opacity:0;transform:translate3d(0,26px,0);transition:opacity .7s var(--ease),transform .7s var(--ease)}
 .rv.in{opacity:1;transform:none}
 /* header */
-header{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(1180px,100% - 20px);z-index:50;background:var(--cream);border-radius:99px;box-shadow:0 12px 34px -14px rgba(60,20,10,.45),0 0 0 1px rgba(162,31,34,.1)}
-header .wrap{width:auto;display:flex;align-items:center;justify-content:space-between;height:60px;padding:0 16px 0 20px}
-header img{height:40px}
-nav{display:flex;gap:28px;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase}
-nav a{position:relative;padding:4px 0}nav a:after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}nav a:hover:after{transform:scaleX(1)}
-.lang{display:flex;border:1px solid var(--red);border-radius:99px;overflow:hidden;font-size:.8rem}
-.lang button{padding:.35em .9em;color:var(--red)}.lang button.on{background:var(--red);color:var(--cream)}
-@media(max-width:760px){nav{display:none}}
+header{position:fixed;top:0;left:0;right:0;z-index:50;padding-top:env(safe-area-inset-top,0px);background:#f3f3c7;border-bottom:1px solid rgba(201,162,75,.55);transition:box-shadow .4s var(--ease)}
+header.sc{box-shadow:0 10px 30px -18px rgba(60,20,10,.5)}
+.hbar{width:min(1240px,100% - 40px);margin:auto;height:76px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px}
+.hbar .lg{display:block}.hbar .lg img{height:46px;display:block}
+nav{display:flex;gap:34px;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;font-weight:500}
+nav a{position:relative;padding:6px 0;white-space:nowrap}nav a:after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}nav a:hover:after{transform:scaleX(1)}
+.hc{justify-self:end;padding:.7em 1.5em;font-size:.82rem;white-space:nowrap}
+.mb{display:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);position:relative;justify-self:start}
+.mb i{position:absolute;left:13px;right:13px;height:1.5px;background:var(--red);transition:transform .35s var(--ease)}.mb i:first-child{top:18px}.mb i:last-child{top:25px}
+header.o .mb i:first-child{transform:translateY(3.5px) rotate(45deg)}header.o .mb i:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+@media(max-width:820px){.hbar{height:64px;width:calc(100% - 28px);gap:10px}.hbar .lg img{height:38px}.mb{display:block}
+nav{position:fixed;left:0;right:0;top:calc(64px + env(safe-area-inset-top,0px));bottom:0;background:var(--cream);flex-direction:column;justify-content:center;align-items:center;gap:26px;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+header.o nav{opacity:1;visibility:visible}
+nav a{font-family:"Cormorant Garamond","Noto Serif Malayalam",serif;font-size:2rem;letter-spacing:.02em;text-transform:none}
+.hc{padding:.6em 1.1em;font-size:.75rem}}
 /* hero */
 .hero{position:relative;min-height:100svh;background:radial-gradient(120% 80% at 70% 40%,#1c0f0a 0,#0d0706 62%);color:#f4e9cf;overflow:hidden;display:flex;align-items:center;padding:100px 0 48px}
 .hg{display:grid;gap:30px;align-items:center;width:min(1180px,100% - 40px);margin:auto;position:relative;z-index:2}
@@ -107,7 +114,7 @@ section{padding:clamp(64px,10vw,120px) 0}
 .her li{padding-left:28px;position:relative}.her li:before{content:"";position:absolute;left:0;top:.5em;width:10px;height:10px;background:var(--red);clip-path:polygon(50% 0,100% 100%,0 100%)}
 .her .ph{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .her .ph img{border-radius:var(--r);width:100%;height:100%;object-fit:cover;aspect-ratio:3/4}
-.her .ph img:nth-child(2){margin-top:34px}
+.ph img:nth-child(2),.her .ph img:nth-child(2){margin-top:0}
 /* reels */
 .reels{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
 .reel{position:relative;width:min(300px,calc(50% - 8px));aspect-ratio:9/16;border-radius:var(--r);overflow:hidden;background:#000;border:1px solid rgba(201,162,75,.3)}
@@ -164,8 +171,11 @@ input[type=range]{padding:0;border:0;background:none;accent-color:var(--red);hei
 </head>
 <body>
 <div id="pg"></div>
-<header><div class="wrap"><a href="#top"><img id="logo" alt="Archana Jewellery"></a>
-<nav><a href="#collection" data-t="n1">Collection</a><a href="#rings" data-t="n2">Rings</a><a href="#heritage" data-t="n3">Heritage</a><a href="#reels" data-t="n4">Reels</a><a href="#visit" data-t="n5">Visit</a></nav>
+<header id="hd"><div class="hbar">
+<button class="mb" id="mb" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+<nav><a href="#collection" data-t="n1">Collection</a><a href="#heritage" data-t="n3">Heritage</a><a href="#reels" data-t="n4">Reels</a></nav>
+<a class="lg" href="#top"><img id="logo" alt="Archana Jewellery"></a>
+<a class="btn red hc" href="#visit" data-t="b2">Book a visit</a>
 </div></header>
 
 <main id="top">
@@ -322,5 +332,6 @@ $('#wclr').onclick=()=>{W.clear();try{localStorage.removeItem('archw')}catch(x){
 const cn=$('#cnt');new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();let t0;const f=t=>{t0=t0||t;const p=Math.min((t-t0)/1400,1);cn.textContent=Math.round(95*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}},{threshold:.5}).observe(cn);
 render();adm();
 </script>
+<script>(()=>{const h=document.getElementById('hd'),b=document.getElementById('mb'),set=o=>{h.classList.toggle('o',o);b.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''};b.onclick=()=>set(!h.classList.contains('o'));h.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>set(false)));addEventListener('keydown',e=>e.key==='Escape'&&set(false));addEventListener('resize',()=>innerWidth>820&&set(false));const sc=()=>h.classList.toggle('sc',scrollY>8);addEventListener('scroll',sc,{passive:true});sc()})();</script>
 </body>
 </html>
